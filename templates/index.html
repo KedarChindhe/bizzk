@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bizcart Cabs – Premium Corporate Rides</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- Header / Hero -->
+  <header class="hero">
+    <div class="container">
+      <nav class="navbar">
+        <div class="nav-brand">
+          <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Bizcart Cabs Logo" class="logo">
+          <span class="brand-name"></span>
+        </div>
+
+        <!-- desktop links -->
+        <div class="nav-links">
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a href="#team">Our Team</a>
+        </div>
+
+        <!-- mobile menu button -->
+        <button class="nav-toggle" aria-label="Toggle menu">
+          ☰
+        </button>
+
+        <!-- mobile dropdown -->
+        <div class="nav-menu-mobile">
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a href="#team">Our Team</a>
+        </div>
+      </nav>
+
+      <div class="hero-layout">
+        <div class="hero-content">
+          <h1>One Stop Corporate Cab Solution</h1>
+          <p>Safe, reliable and professional cab services for businesses and premium travellers.</p>
+          <button class="cta-btn" onclick="scrollToAbout()">Know More</button>
+        </div>
+
+        <div class="hero-right">
+          <!-- auto-scrolling slider -->
+          <div class="hero-slider">
+            <div class="hero-slide">
+              <img src="{{ url_for('static', filename='img/hero1.jpg') }}" alt="Bizcart corporate travel">
+            </div>
+            <div class="hero-slide">
+              <img src="{{ url_for('static', filename='img/hero2.jpg') }}" alt="Airport transfers">
+            </div>
+            <div class="hero-slide">
+              <img src="{{ url_for('static', filename='img/hero3.jpg') }}" alt="City highway at night">
+            </div>
+            <div class="hero-slide">
+              <img src="{{ url_for('static', filename='img/hero4.jpg') }}" alt="Premium cab fleet">
+            </div>
+          </div>
+
+          <!-- booking card -->
+          <div class="hero-booking-card">
+            <h3>Book a Ride</h3>
+            <form id="heroBookingForm" class="hero-form">
+              <input type="text" id="pickup" placeholder="Pickup location" required>
+              <input type="text
+              <input type="text" id="drop" placeholder="Drop location" required>
+              <input type="date" id="rideDate" required>
+              <input type="time" id="rideTime" required>
+              <button type="submit">Get Quote</button>
+            </form>
+            <small id="heroMsg">No online payment – instant call-back booking.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div class="container stats-grid">
+      {% for stat in stats %}
+      <div class="stat">
+        <h2 class="count"
+            data-target="{{ stat.num|replace('+','')|replace('K','000') }}"
+            data-has-plus="{{ '+' in stat.num }}">
+          0{% if '+' in stat.num %}+{% endif %}
+        </h2>
+        <p>{{ stat.label }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="services">
+    <div class="container services-grid">
+      {% for s in services %}
+      <div class="service-card">
+        <span class="icon">{{ s.icon }}</span>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- About Company -->
+  <section id="about" class="about">
+    <div class="container">
+      <h2>About Bizcart Cabs</h2>
+      <p>
+        Bizcart Cabs provides premium cab services tailored for corporate clients, airport transfers,
+        and outstation travel. The focus is on clean vehicles, professional chauffeurs and on-time service,
+        every single ride.
+      </p>
+    </div>
+  </section>
+
+  <!-- CEO / Team -->
+  <section id="team" class="team">
+    <div class="container team-wrap">
+      <div class="ceo-photo-wrap">
+        <img src="{{ url_for('static', filename='img/ceo.jpg') }}" alt="CEO – {{ ceo.name }}" class="ceo-photo">
+      </div>
+      <div class="ceo-text">
+        <h2>Our CEO</h2>
+        <h3>{{ ceo.name }}</h3>
+        <p class="ceo-role">{{ ceo.role }}</p>
+        <p class="ceo-exp">{{ ceo.experience }}</p>
+        <p class="ceo-summary">
+          {{ ceo.summary }}
+          He believes that a great cab service starts with respect for customers’ time and trust,
+          and he leads the Bizcart team with the same mindset every day.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© {{ ceo.name }} – Bizcart Cabs. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
